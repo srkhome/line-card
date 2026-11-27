@@ -51,34 +51,13 @@ button{touch-action:manipulation}
     </div>
   </div>
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <label class="text-xs font-bold">1. 原始角色 / 寵物參考圖</label>
-        <button id="loadRefSampleBtn" type="button" class="text-[11px] font-bold text-brand-600 underline">載入範例角色圖</button>
+    <div class="lg:col-span-12 space-y-4">
+      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+        <strong>💡 使用方式：</strong>在 ChatGPT、Gemini 等 AI 工具中，<strong>附上你的角色／毛小孩原圖，再貼上下方指令</strong>，AI 才能維持造型一致。原圖只需要交給 AI，不用上傳到這個工具。
       </div>
-      <div id="refDropZone" class="border-2 border-dashed border-warm-200 hover:border-brand-500 bg-warm-50/70 rounded-2xl p-5 text-center cursor-pointer min-h-[235px] flex flex-col items-center justify-center">
-        <input id="refFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
-        <div id="refPlaceholder" class="space-y-2 max-w-xs">
-          <div class="text-3xl">🖼️</div>
-          <p class="text-sm font-bold">點擊或拖曳上傳角色原圖</p>
-          <p class="text-[11px] text-warm-800/65 leading-relaxed">生成時請把這張原圖一併傳給 AI 當參考，整套貼圖的造型才會一致。</p>
-        </div>
-        <div id="refPreviewContainer" class="hidden w-full space-y-2">
-          <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden border-2 border-brand-500/40 bg-white flex items-center justify-center">
-            <img id="refPreviewImg" src="" alt="角色參考原圖" class="w-full h-full object-contain" />
-          </div>
-          <p class="text-[11px] font-bold text-brand-700">✓ 參考原圖已就緒（點擊可更換）</p>
-        </div>
-      </div>
-      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 leading-relaxed">
-        <strong>💡 秘訣：</strong>在 AI 對話框「附上原圖 + 貼上指令」即可產出宮格合圖。
-      </div>
-    </div>
-
-    <div class="lg:col-span-7 space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="space-y-1.5">
-          <label for="characterTypeSelect" class="block text-xs font-bold">2. 角色類型</label>
+          <label for="characterTypeSelect" class="block text-xs font-bold">1. 角色類型</label>
           <select id="characterTypeSelect" class="custom-select w-full rounded-xl border border-warm-200 bg-warm-50/60 px-3.5 py-2.5 text-sm font-semibold">
             <option value="human">🧑 人物 / Q版角色</option>
             <option value="pet">🐶 毛小孩 / 寵物</option>
@@ -86,7 +65,7 @@ button{touch-action:manipulation}
           </select>
         </div>
         <div class="space-y-1.5">
-          <label for="stickerStyleSelect" class="block text-xs font-bold">3. 貼圖台詞風格</label>
+          <label for="stickerStyleSelect" class="block text-xs font-bold">2. 貼圖台詞風格</label>
           <select id="stickerStyleSelect" class="custom-select w-full rounded-xl border border-warm-200 bg-warm-50/60 px-3.5 py-2.5 text-sm font-semibold">
             <option value="daily">💬 日常通用社交版</option>
             <option value="work">💼 職場商務禮貌版</option>
@@ -109,7 +88,7 @@ button{touch-action:manipulation}
       </div>
 
       <div class="space-y-1.5">
-        <label for="step0CountSelect" class="block text-xs font-bold">4. 貼圖張數（LINE 官方規格，自動連動步驟 1）</label>
+        <label for="step0CountSelect" class="block text-xs font-bold">3. 貼圖張數（LINE 官方規格，自動連動步驟 1）</label>
         <select id="step0CountSelect" class="custom-select w-full rounded-xl border-2 border-brand-500/60 bg-brand-50/40 px-3.5 py-2.5 text-sm font-bold text-brand-800">
           <option value="8">8 張（4×2 橫向合圖）</option>
           <option value="9to8" selected>9 宮格選 8 張（3×3，最穩）</option>
@@ -332,8 +311,6 @@ const BONUS = ['哈囉！','沒問題','感謝！','嗨嗨','太好了','謝謝�
 const $ = id => document.getElementById(id);
 const dom = {
   tabBtnTool: $('tabBtnTool'), tabBtnGuide: $('tabBtnGuide'), viewTool: $('viewTool'), viewGuide: $('viewGuide'),
-  refDropZone: $('refDropZone'), refFileInput: $('refFileInput'), refPlaceholder: $('refPlaceholder'),
-  refPreviewContainer: $('refPreviewContainer'), refPreviewImg: $('refPreviewImg'), loadRefSampleBtn: $('loadRefSampleBtn'),
   characterTypeSelect: $('characterTypeSelect'), stickerStyleSelect: $('stickerStyleSelect'),
   customStylePanel: $('customStylePanel'), customArtStyleInput: $('customArtStyleInput'), customCaptionsInput: $('customCaptionsInput'),
   step0CountSelect: $('step0CountSelect'), step1CountSelect: $('step1CountSelect'),
@@ -501,21 +478,6 @@ function drawShiba(ctx, cx, cy, s, mood = 'happy') {
   ctx.restore();
 }
 
-function loadSampleReferenceCharacter() {
-  const c = document.createElement('canvas'); c.width = c.height = 400;
-  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 400, 400);
-  drawShiba(ctx, 200, 195, 1.25);
-  dom.refPreviewImg.src = c.toDataURL('image/png');
-  dom.refPlaceholder.classList.add('hidden'); dom.refPreviewContainer.classList.remove('hidden');
-  state.characterType = 'pet'; dom.characterTypeSelect.value = 'pet';
-  updateGeneratedPrompt(); showToast('已載入範例柴犬參考原圖');
-}
-function handleRefImageFile(file) {
-  if (!file || !file.type.startsWith('image/')) return showToast('請上傳有效的圖片檔案', 'error');
-  const r = new FileReader();
-  r.onload = e => { dom.refPreviewImg.src = e.target.result; dom.refPlaceholder.classList.add('hidden'); dom.refPreviewContainer.classList.remove('hidden'); showToast('已載入角色參考原圖'); };
-  r.readAsDataURL(file);
-}
 
 /* ---------- 事件 ---------- */
 function bindDrop(zone, onFiles) {
@@ -530,11 +492,6 @@ function initEvents() {
 
   dom.tabBtnTool.addEventListener('click', () => switchMainTab('tool'));
   dom.tabBtnGuide.addEventListener('click', () => switchMainTab('guide'));
-
-  dom.refDropZone.addEventListener('click', () => dom.refFileInput.click());
-  dom.refFileInput.addEventListener('change', e => handleRefImageFile(e.target.files?.[0]));
-  bindDrop(dom.refDropZone, fl => handleRefImageFile(fl[0]));
-  dom.loadRefSampleBtn.addEventListener('click', e => { e.stopPropagation(); loadSampleReferenceCharacter(); });
 
   dom.characterTypeSelect.addEventListener('change', e => { state.characterType = e.target.value; updateGeneratedPrompt(); });
   dom.stickerStyleSelect.addEventListener('change', e => {
