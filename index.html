@@ -237,50 +237,64 @@ button{touch-action:manipulation}
     <button type="button" onclick="switchMainTab('tool')" class="px-5 py-2.5 rounded-xl bg-white text-brand-700 font-bold text-sm">← 回到裁切工具</button>
   </div>
 
-  <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-950 leading-relaxed">
-    ⚠️ <strong>提醒：</strong>字數上限、標籤數、稅務表單、請款門檻、審核天數與 AI 生成申報等規則可能隨官方更新，<strong>請以 LINE Creators Market（creator.line.me）後台與官方說明為準</strong>。
-  </div>
-
   <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-950 leading-relaxed">
-    📱 <strong>手機使用小提醒：</strong>本工具手機可用（點擊選檔，無法拖曳）。下載的 ZIP 會存到「檔案」或「下載」資料夾；LINE Creators Market 的上傳與送審步驟建議在電腦上操作，較不容易出錯。
+    ✅ 本頁內容已於 2026-11-27 對照 LINE Creators Market 官方製作準則與支援中心核對。規則可能再更新，送審前請再看一次官方頁面。<br>
+    📱 本工具手機可用；但 LINE 官方說明<strong>手機並非 Creators Market 網頁的建議環境</strong>，登錄匯款帳戶、上傳與送審請用電腦瀏覽器。
   </div>
 
   <article class="bg-white rounded-3xl border border-warm-200 shadow-sm p-6 sm:p-8 space-y-4">
     <h3 class="text-lg font-bold">PART 1　事前準備（只需做一次）</h3>
-    <ul class="text-sm text-warm-800 space-y-2 list-disc pl-5 leading-relaxed">
-      <li><strong>註冊創作者</strong>：以 LINE 帳號登入 <span class="font-mono text-brand-700">creator.line.me</span>，同意條款並填寫居住地區、姓名、地址與信箱。</li>
-      <li><strong>收款帳戶</strong>：在帳號設定的匯款資訊中綁定 PayPal 等官方支援的方式。</li>
-      <li><strong>稅務資訊</strong>：依後台指示完成稅務表單（非美國居民通常為 W-8BEN），請依官方頁面說明填寫。</li>
+    <ul class="text-sm text-warm-800 space-y-3 list-disc pl-5 leading-relaxed">
+      <li><strong>註冊</strong>：需要一個已設定「電子郵件與密碼」的 LINE 帳號（到 LINE App 設定中確認）。在 creator.line.me 按「註冊」，填寫創作者資料（個人或自營者請選個人／自營業者），收到確認信後點連結完成，再重新登入進入個人頁面。註冊不收費。</li>
+      <li><strong>收款帳戶（台灣）</strong>：居住地不是日本或泰國時，只能用 <strong>PayPal</strong> 收款。在電腦上到「帳號設定 → 匯款帳戶資訊」，用「Connect with PayPal」綁定。<br><span class="text-amber-700">⚠ 帳戶類型有出入：LINE 官方說明寫「特選或商業帳戶可用、個人帳戶不可」，但台灣創作者的實際經驗有人用個人帳戶綁定成功、也有人被要求改商業帳戶（PayPal 帳戶類型名稱可能已改版）。請以綁定時的實際畫面為準。</span></li>
+      <li><strong>PayPal 要先加日圓幣別</strong>：LINE 以日圓匯款，若 PayPal 沒設定能收日圓，匯款 30 天後會被取消、款項退回 LINE。做法：PayPal「Wallet → Add a currency」加入日圓，之後可再轉換成新台幣。</li>
+      <li><strong>PayPal 轉到台灣銀行</strong>：需要在 PayPal 連結台灣的銀行帳戶（社群教學多提到玉山銀行，但這些是舊文章、我沒查到 PayPal 官方現況），請向 PayPal 與你的銀行確認支援哪些銀行、手續費與匯率。</li>
+      <li><strong>稅務是日本稅制，不是美國 W-8BEN</strong>：LINE 付款方在日本，對非日本居民會預扣日本所得稅。台灣創作者請提交「Application Form For The Mutual Exemption Law For Income Of Foreign Resident, etc.」（LINE 官方指定的台灣用表），在「帳號設定 → 匯款帳戶資訊」的「租稅協定相關申請表」以 PDF 附件上傳。未提交也能上架，但稅額會在<strong>你申請匯款時</strong>依申請狀況計算，所以請在申請匯款前完成。</li>
+      <li><strong>稅率（社群說法，請自行核對）</strong>：多篇台灣創作者教學寫「未申請預扣 20.42%，通過台日租稅協定後降為 10%」。LINE 官方頁面我讀到的是以印尼為例的同樣數字，沒有直接寫台灣的稅率。表格內容<strong>只能填英文或日文</strong>（有創作者因地址填中文被退件，此點為單一社群經驗）。</li>
+      <li><strong>台灣端的申報</strong>：這筆是海外來源所得，在台灣是否、如何申報（例如海外所得、基本所得額）我沒有查證，請向國稅局或會計師確認；我不是稅務顧問。</li>
+      <li><strong>分潤算法</strong>：（銷售總額 − App Store／Google Play 等平台手續費）× 50%，再扣所得稅。</li>
     </ul>
   </article>
 
   <article class="bg-white rounded-3xl border border-warm-200 shadow-sm p-6 sm:p-8 space-y-5">
     <h3 class="text-lg font-bold">PART 2　上架流程</h3>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-warm-800 leading-relaxed">
-      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">1. 顯示資訊</b><p>先填英文標題與說明，再新增繁體中文版本；填寫版權聲明（例：© 2026 Your Name），並依實際情況勾選是否使用 AI 製作。</p></div>
-      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">2. 貼圖圖片</b><p>選擇張數（8/16/24/32/40）後上傳本工具產出的 ZIP，內含 01.png～、main.png（240×240）、tab.png（96×74）。</p></div>
-      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">3. 標籤設定</b><p>為每張貼圖選擇情緒／用途關鍵字，有助於聊天室關鍵字推薦。</p></div>
-      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">4. 販售價格與地區</b><p>選擇販售地區與價格層級。</p></div>
-      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-1 md:col-span-2"><b class="text-amber-800">5. 送審並手動上架</b><p>各分頁顯示完成後送出申請；審核通過後<strong>還要回到後台按「上架（Release）」</strong>才會開賣。</p></div>
+      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">1. 顯示資訊</b>
+        <p>英文為必填，另可加繁體中文等共 12 種語言；沒設定的語言會顯示英文。字數上限：標題 40、創作者 50、說明 160、版權 50，<strong>中日韓等亞洲字元每字算 2</strong>。</p>
+        <p><strong>AI 設定</strong>：用了 AI 就如實選「使用 AI」，銷售頁會自動顯示 AI 標示；LINE 可能依判斷更改此設定，也可能要求你提供提示詞。禁止模仿他人著作或知名角色，標題與說明也不可寫「某某風」。</p></div>
+      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">2. 貼圖圖片</b>
+        <p>張數 8／16／24／32／40，<strong>送審後不能再改張數</strong>。主圖 240×240、聊天室小圖示 96×74、貼圖最大 370×320；PNG、背景透明、RGB、72dpi 以上、寬高為偶數、單張 1MB 以下，ZIP 總共 60MB 以下。裁切後的貼圖與周圍內容建議留約 10px 邊距。</p></div>
+      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">3. 標籤設定</b>
+        <p>為貼圖設定標籤以利搜尋。標籤數量上限我沒有查到官方數字，請以後台畫面為準。</p></div>
+      <div class="rounded-2xl border border-warm-200 bg-warm-50 p-4 space-y-1"><b class="text-brand-700">4. 販售價格與地區</b>
+        <p>售價只能從 LINE 提供的預設價格選項中選，且價格可能調整，請看後台當下的選項。販售地區可選「所有可販售地區」或指定地區。</p></div>
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-1 md:col-span-2"><b class="text-amber-800">5. 送審、通過後上架</b>
+        <p>狀態依序為：編輯中 → 等待審核 → 審核中 → 退回／審核通過 → 販售中。系統預設「<strong>手動開始販售</strong>」，通過審核後要到後台項目管理按「<strong>上架</strong>」才會開賣；改成「自動開始販售」則通過後自動上架。上架後可能要等 1 至數小時才會出現在貼圖小舖。</p>
+        <p>審核需要幾天我沒有查到官方數字。被退件時，請用電腦登入，在「訊息中心」看理由（內容可能不夠詳細），修改後回到「項目管理」重新送出。每天送審次數上限為 30 次。</p></div>
     </div>
   </article>
 
   <article class="bg-white rounded-3xl border border-warm-200 shadow-sm p-6 sm:p-8">
-    <h3 class="text-lg font-bold mb-4">退件避雷清單</h3>
+    <h3 class="text-lg font-bold mb-4">審核前檢查清單</h3>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs leading-relaxed">
       <ul class="rounded-2xl bg-brand-50/60 border border-brand-200 p-5 space-y-2 list-disc pl-8">
-        <li>四周保留透明邊距（本工具為 12px）。</li>
-        <li>文字與角色帶白邊，深色聊天室也清楚（工具已自動補白邊，請在「LINE 深色」背景檢查）。</li>
+        <li>每張貼圖與周圍內容留約 10px 邊距（本工具為 12px）。</li>
+        <li>主圖、小圖示要和實際販售的貼圖一致。</li>
+        <li>文字與角色帶白邊，深色聊天室也看得清楚（請用工具的「LINE 深色」背景檢查）。</li>
         <li>檢查 AI 圖的手指、繁體中文字筆畫、浮水印。</li>
-        <li>ZIP 內只有 01.png～40.png、main.png、tab.png。</li>
+        <li>標題與說明內容一致、沒有錯字。</li>
       </ul>
       <ul class="rounded-2xl bg-red-50/60 border border-red-200 p-5 space-y-2 list-disc pl-8">
-        <li>知名動漫／電影角色、商標 Logo 等侵權內容。</li>
-        <li>背景殘留白框或半透明灰底。</li>
-        <li>圖片或說明含網址、QR Code、LINE ID、電話。</li>
-        <li>過度暴露、暴力、辱罵或不雅內容。</li>
+        <li>知名角色、商標 Logo 或模仿他人著作的內容。</li>
+        <li>圖片、標題、說明中放廣告（例如新品發售日），或只放企業 Logo。</li>
+        <li>要求使用者提供個人資料或 ID。</li>
+        <li>提及其他網路服務、通訊軟體，或其相關角色。</li>
+        <li>與已上架或審核中的貼圖重複，或只改顏色排版的複製品。</li>
+        <li>背景沒去乾淨、殘留白框或灰底。</li>
+        <li>過度暴露、暴力、辱罵或違反公序良俗的內容。</li>
       </ul>
     </div>
+    <p class="text-[11px] text-warm-800/60 mt-4">官方資料：creator.line.me/zh-hant/guideline/sticker、help2.line.me/creators（匯款、稅金、販售、審核）、creator.line.me/review_guideline</p>
   </article>
 </section>
 
